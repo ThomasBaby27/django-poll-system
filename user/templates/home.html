@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Home</title>
+</head>
+<body>
+    <h2>Welcome, {{ request.user.username }}</h2>
+    
+    <a href="{% url 'user_logout' %}">Logout</a>
+
+    {% comment %} <h3>Your Vote History</h3> {% endcomment %}
+<a href="{% url 'vote_history' %}">
+    <button type="button">View Vote History</button>
+</a>
+
+    <h3>Active Polls</h3>
+{% if polls %}
+    {% for poll in polls %}
+        <div style="border:1px solid #000; padding:10px; margin:10px;">
+            <strong>{{ poll.question }}</strong>
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="poll_id" value="{{ poll.id }}">
+                {% for option in poll.options.all %}
+                    <input type="radio" name="option_id" value="{{ option.id }}"
+                    {% if poll.id in voted_poll_ids %} disabled {% endif %}>
+                    {{ option.text }} <br>
+                {% endfor %}
+                {% if poll.id not in voted_poll_ids %}
+                    <button type="submit">Vote</button>
+                {% else %}
+                    <p>You have voted!</p>
+                    <!-- View Results button only for polls user has voted -->
+                    <a href="{% url 'poll_results' poll.id %}">
+                        <button type="button">View Results</button>
+                    </a>
+                {% endif %}
+            </form>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>Currently there are no active polls.</p>
+{% endif %}
+
+    {% comment %} <h3>Your Vote History</h3>
+    {% for vote in user_votes %}
+        <p>{{ vote.poll.question }} → {{ vote.option.text }}</p>
+    {% empty %}
+        <p>No votes yet.</p>
+    {% endfor %} {% endcomment %}
+</body>
+</html>

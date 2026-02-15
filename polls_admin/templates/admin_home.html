@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Home</title>
+</head>
+<body>
+    <h2>Welcome, {{ request.user.username }}</h2>
+    <a href="{% url 'create_poll' %}">Create Poll</a> | 
+    {% comment %} <a href="{% url 'poll_list' %}">Poll List</a> | {% endcomment %}
+    {% comment %} <a href="{% url 'poll_results_admin' poll.id %}">
+    <button type="button">View Results</button>
+</a> {% endcomment %}
+    <a href="{% url 'admin_logout' %}">Logout</a>
+
+    <h3>Poll List</h3>
+<table border="1">
+    <tr>
+        <th>Question</th>
+        <th>Active</th>
+        <th>Expiry Date</th>
+        <th>Actions</th>
+        <th>Results</th>
+    </tr>
+    {% for poll in polls %}
+    <tr>
+        <td>{{ poll.question }}</td>
+        <td>{{ poll.is_active }}</td>
+        <td>{{ poll.expiry_date|default:"N/A" }}</td>
+        <td>
+            <a href="{% url 'edit_poll' poll.id %}">Update</a>
+            
+        </td>
+        <td>
+            {% if poll.id %}
+            <a href="{% url 'poll_results_admin' poll.id %}">Results</a>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+    {% comment %} <h3>Recent Polls</h3>
+    <ul>
+        {% for poll in polls %}
+            <li>
+                <strong>{{ poll.question }}</strong>
+                <form method="POST" style="display:inline;">
+                    {% csrf_token %}
+                    {{ poll_forms.poll.id.is_active }}
+                    {{ poll_forms.poll.id.expiry_date }}
+                    <input type="hidden" name="poll_id" value="{{ poll.id }}">
+                    <button type="submit">Update</button>
+                </form>
+            </li>
+        {% empty %}
+            <li>No polls found.</li>
+        {% endfor %}
+    </ul> {% endcomment %}
+
+    {% for message in messages %}
+        <p style="color:green">{{ message }}</p>
+    {% endfor %}
+</body>
+</html>

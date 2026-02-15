@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Vote History</title>
+</head>
+<body>
+    <h2>{{ request.user.username }}'s Vote History</h2>
+    <a href="{% url 'user_home' %}">Back to Home</a>
+    <a href="{% url 'user_logout' %}">Logout</a>
+
+    <h3>All Your Votes</h3>
+    {% if user_votes %}
+        {% for vote in user_votes %}
+            <div style="border:1px solid #000; padding:10px; margin:10px;">
+                <p><strong>{{ vote.poll.question }}</strong> → {{ vote.option.text }}</p>
+                <p>Voted at: {{ vote.voted_at|date:"M d, Y, h:i a" }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>You haven’t voted in any polls yet.</p>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!-- user/templates/user/poll_results.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ poll.question }} - Results</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h2>Results for: {{ poll.question }}</h2>
+    <a href="{% url 'user_home' %}">Back to Home</a>
+    
+    <ul>
+        {% for result in results %}
+            <li>{{ result.option }} → {{ result.votes }} votes</li>
+        {% endfor %}
+    </ul>
+
+    <canvas id="resultsChart" width="400" height="200"></canvas>
+
+    <script>
+        const ctx = document.getElementById('resultsChart').getContext('2d');
+        const chart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: [{% for r in results %}'{{ r.option }}',{% endfor %}],
+                datasets: [{
+                    label: 'Votes',
+                    data: [{% for r in results %}{{ r.votes }},{% endfor %}],
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+    </script>
+</body>
+</html>

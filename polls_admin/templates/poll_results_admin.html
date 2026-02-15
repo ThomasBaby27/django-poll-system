@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ poll.question }} - Results</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h2>Results for: {{ poll.question }}</h2>
+    <a href="{% url 'poll_list' %}">Back to Poll List</a>
+
+    <ul>
+        {% for r in results %}
+            <li>{{ r.option }} → {{ r.votes }} votes</li>
+        {% endfor %}
+    </ul>
+
+    <canvas id="resultsChart" width="400" height="400"></canvas>
+    <script>
+        const ctx = document.getElementById('resultsChart').getContext('2d');
+        const data = {
+            labels: [{% for r in results %}'{{ r.option }}',{% endfor %}],
+            datasets: [{
+                label: 'Votes',
+                data: [{% for r in results %}{{ r.votes }},{% endfor %}],
+                backgroundColor: [
+                    'rgba(255, 99, 132, 0.6)',
+                    'rgba(54, 162, 235, 0.6)',
+                    'rgba(255, 206, 86, 0.6)',
+                    'rgba(75, 192, 192, 0.6)',
+                    'rgba(153, 102, 255, 0.6)',
+                    'rgba(255, 159, 64, 0.6)'
+                ],
+                borderColor: [
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 206, 86, 1)',
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(153, 102, 255, 1)',
+                    'rgba(255, 159, 64, 1)'
+                ],
+                borderWidth: 1
+            }]
+        };
+
+        const config = {
+            type: 'pie', // You can also use 'doughnut'
+            data: data,
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'right' }
+                }
+            }
+        };
+
+        new Chart(ctx, config);
+    </script>
+</body>
+</html>

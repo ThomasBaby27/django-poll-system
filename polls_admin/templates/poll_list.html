@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Poll List</title>
+</head>
+<body>
+    <h2>All Polls</h2>
+    <a href="{% url 'create_poll' %}">Create New Poll</a>
+    <ul>
+        {% for poll in polls %}
+            <li>
+                <strong>{{ poll.question }}</strong> - Active: {{ poll.is_active }}<br>
+                Options:
+                <ul>
+                    {% for option in poll.options.all %}
+                        <li>{{ option.text }}</li>
+                    {% endfor %}
+                </ul>
+            </li>
+        {% empty %}
+            <li>No polls found.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

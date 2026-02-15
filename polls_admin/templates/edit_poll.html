@@ -1,0 +1,18 @@
+<!-- polls_admin/templates/polls_admin/edit_poll.html -->
+<h2>Edit Poll: {{ poll.question }}</h2>
+<form method="POST">
+    {% csrf_token %}
+    {{ poll_form.as_p }}
+
+    <h3>Options</h3>
+    {{ option_formset.management_form }}
+    {% for form in option_formset %}
+        {{ form.as_p }}
+    {% endfor %}
+
+    <button type="submit">Update Poll</button>
+</form>
+<a href="{% url 'admin_home' %}">Back to Home</a>
+{% for message in messages %}
+    <p style="color:green">{{ message }}</p>
+{% endfor %}
